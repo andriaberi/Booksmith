@@ -20,6 +20,8 @@ PDF_COVER = "cover from the PDF"
 GIVEN_COVER = "cover from the given image"
 NO_COVER = "no cover"
 
+DATE = re.compile(r"\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?")
+
 # Bump when to_dict()'s data shape changes.
 VERSION = 1
 
@@ -174,8 +176,13 @@ class Book:
         for name in ("title", "language", "identifier"):
             if not is_text(getattr(metadata, name)):
                 found.append(f"the book needs a {name}")
-        if not is_text_or_none(metadata.author):
-            found.append("the author must be text")
+        for name in ("author", "translator", "source", "rights", "description", "publisher"):
+            if not is_text_or_none(getattr(metadata, name)):
+                found.append(f"the {name} must be text")
+        if metadata.date is not None and not (
+            isinstance(metadata.date, str) and DATE.fullmatch(metadata.date)
+        ):
+            found.append("the date must be a year, year-month or full date: 1884, 1884-05")
 
         ids: set[str] = set()
         for block in self.blocks:

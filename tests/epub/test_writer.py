@@ -1,4 +1,5 @@
 import zipfile
+from dataclasses import replace
 from pathlib import Path
 from xml.dom import minidom
 from xml.etree import ElementTree
@@ -134,6 +135,39 @@ def test_metadata_credits_pdf2epub_as_the_producer(tmp_path: Path) -> None:
     assert '<meta name="generator" content="PDF2EPUB ' in opf
     assert "https://github.com/andriaberi/PDF2EPUB" in opf
     assert opf.count("<dc:creator>") == 1
+
+
+def test_library_metadata_is_written_and_credited(tmp_path: Path) -> None:
+    path = tmp_path / "book.epub"
+    metadata = replace(
+        METADATA,
+        date="1862",
+        translator="ნიკო & სხვ.",
+        source="1950 edition",
+        rights="Public domain",
+        description="A novel.",
+        publisher="ეტრატი",
+    )
+    write_epub(path, SECTIONS, metadata)
+    epub = zipfile.ZipFile(path)
+    opf = epub.read("EPUB/content.opf").decode()
+    title = epub.read("EPUB/title.xhtml").decode()
+
+    assert '<dc:contributor id="translator">ნიკო &amp; სხვ.</dc:contributor>' in opf
+    assert '<meta refines="#translator" property="role" scheme="marc:relators">trl</meta>' in opf
+    for element in ("<dc:date>1862<", "<dc:source>1950 edition<", "<dc:rights>Public domain<"):
+        assert element in opf
+    assert "<dc:description>A novel.<" in opf and "<dc:publisher>ეტრატი<" in opf
+    assert '<p class="credit">მთარგმნელი: ნიკო &amp; სხვ.</p>' in title
+    assert '<p class="publisher">ეტრატი</p>' in title
+    minidom.parseString(opf)
+
+
+def test_unset_library_metadata_is_left_out(tmp_path: Path) -> None:
+    epub = written(tmp_path)
+    opf = epub.read("EPUB/content.opf").decode()
+    assert "dc:date" not in opf and "translator" not in opf and "dc:rights" not in opf
+    assert "credit" not in epub.read("EPUB/title.xhtml").decode()
 
 
 def test_credit_can_be_left_out(tmp_path: Path) -> None:

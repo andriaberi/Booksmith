@@ -222,6 +222,17 @@ section.cover svg {
   font-size: 1.2em;
 }
 
+.titlepage .credit,
+.titlepage .publisher {
+  text-align: center;
+  text-indent: 0;
+}
+
+.titlepage .publisher {
+  margin-top: 3em;
+  font-size: 0.9em;
+}
+
 /* Contents */
 
 nav h1 {

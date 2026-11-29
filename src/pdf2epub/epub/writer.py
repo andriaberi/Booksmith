@@ -147,6 +147,14 @@ def package_document(
 ) -> str:
     modified = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     creator = f"<dc:creator>{escape(metadata.author)}</dc:creator>\n" if metadata.author else ""
+    if metadata.translator:
+        creator += (
+            f'<dc:contributor id="translator">{escape(metadata.translator)}</dc:contributor>\n'
+            '<meta refines="#translator" property="role" scheme="marc:relators">trl</meta>\n'
+        )
+    for name in ("date", "publisher", "source", "rights", "description"):
+        if value := getattr(metadata, name):
+            creator += f"<dc:{name}>{escape(value)}</dc:{name}>\n"
     items = "\n".join(
         f'<item id="s{number}" href="{file}" media-type="{XHTML}"/>'
         for number, file in enumerate(files, start=1)

@@ -23,5 +23,6 @@ chapter = ["chapter"]
 [headings]
 contents = "Contents"
 notes = "Notes"
+translator = "Translated by"
 
 [romanisation]

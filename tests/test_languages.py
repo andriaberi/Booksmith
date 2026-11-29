@@ -35,6 +35,7 @@ chapter = ["chapitre"]
 [headings]
 contents = "Table des matières"
 notes = "Notes"
+translator = "Traduit par"
 
 [romanisation]
 """

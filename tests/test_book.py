@@ -206,6 +206,16 @@ def test_book_without_a_cover_or_notes_reads_back() -> None:
     assert Book.from_dict(book.to_dict()) == book
 
 
+def test_library_metadata_reads_back_and_may_be_missing() -> None:
+    book = sample_book()
+    book.metadata.date, book.metadata.rights = "1884-05", "Public domain"
+    data = book.to_dict()
+    assert Book.from_dict(data) == book
+    assert book.problems() == []
+    del data["metadata"]["date"], data["metadata"]["rights"]
+    assert Book.from_dict(data).metadata.date is None
+
+
 def test_other_version_is_refused() -> None:
     data = sample_book().to_dict()
     data["version"] = 2
@@ -250,6 +260,9 @@ def test_book_as_read_has_no_problems() -> None:
         (lambda d: d["metadata"].update(title=" "), "the book needs a title"),
         (lambda d: d["metadata"].update(language=""), "the book needs a language"),
         (lambda d: d["metadata"].update(author=3), "the author must be text"),
+        (lambda d: d["metadata"].update(translator=3), "the translator must be text"),
+        (lambda d: d["metadata"].update(date="c. 1884"), "the date must be a year"),
+        (lambda d: d["metadata"].update(date="1884-13"), "the date must be a year"),
         (lambda d: d["blocks"][1].update(id="b1"), "block 'b1': each block needs an id"),
         (lambda d: d["blocks"][1].update(page=-1), "block 'b2': its page must be a whole"),
         (lambda d: d["blocks"][1].update(page="2"), "block 'b2': its page must be a whole"),

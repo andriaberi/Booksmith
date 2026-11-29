@@ -2,6 +2,7 @@ import re
 from html import escape
 
 from pdf2epub.cover import Cover
+from pdf2epub.languages import epub_heading
 from pdf2epub.pdf.text import NOTE_MARK
 from pdf2epub.structure import Heading, Note, Section
 from pdf2epub.styles import styled_html
@@ -54,6 +55,13 @@ def title_page(metadata: Metadata) -> str:
     body.append(f"<h1>{escape(metadata.title)}</h1>")
     if metadata.author:
         body.append(f'<p class="author">{escape(metadata.author)}</p>')
+    if metadata.translator:
+        credit = f"{epub_heading('translator', metadata.language)} {metadata.translator}"
+        body.append(f'<p class="credit">{escape(credit)}</p>')
+    if metadata.date:
+        body.append(f'<p class="credit">{escape(metadata.date[:4])}</p>')
+    if metadata.publisher:
+        body.append(f'<p class="publisher">{escape(metadata.publisher)}</p>')
     body.append("</section>")
     return page(metadata.title, "\n".join(body), metadata.language)
 

@@ -121,6 +121,13 @@ are taken out of the text.
 `render_page("book.pdf", block.page, width=800)` gives a page of the PDF as a PNG, to
 show next to the blocks printed on it.
 
+The metadata holds the `title`, `author`, `language` and `identifier` found in the PDF.
+Six more are never guessed and are left empty, to be filled in by a person: `date` (the
+original's, `"1884"`, `"1884-05"` or `"1884-05-23"`), `translator`, `source` (the edition
+the text follows), `rights`, `description` and `publisher`. The EPUB names whichever are
+set, and its title page shows the translator, the year and, at its foot, the publisher as
+given.
+
 ### Keeping the book between requests
 
 `book.to_dict()` gives the book as JSON-able data, and `Book.from_dict(data)` reads it
