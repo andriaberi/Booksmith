@@ -21,7 +21,7 @@ never show.
 - `Metadata.colophon: str | None`, written by a person and never guessed from the PDF.
   `book.py` checks it like the other optional text fields.
 - `about.xhtml` is the last page, after the notes (`epub:type="colophon"`). It has the
-  translated heading "About this edition" / "ამ გამოცემის შესახებ", then each
+  translated heading "About this edition" / "გამოცემის შესახებ", then each
   blank-line-separated part of `colophon` as its own spaced block, with line breaks kept
   inside a block, then `rights` as the final block when set. It is listed in the spine
   and table of contents.

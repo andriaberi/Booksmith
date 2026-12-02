@@ -292,7 +292,7 @@ def test_colophon_gets_a_spaced_page_at_the_end(tmp_path: Path) -> None:
     epub = zipfile.ZipFile(path)
     page = epub.read("EPUB/about.xhtml").decode()
     minidom.parseString(page)
-    assert "<h1>ამ გამოცემის შესახებ</h1>" in page
+    assert "<h1>გამოცემის შესახებ</h1>" in page
     assert page.count("<p") == 3
     assert "<p>Cover design<br/>Nino &amp; K.</p>" in page
     assert page.index("Made with") < page.index('<p class="rights">CC BY-SA 4.0</p>')
