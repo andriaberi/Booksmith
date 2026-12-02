@@ -1,6 +1,6 @@
 from collections.abc import Callable
 
-from pdf2epub.pdf import read_pdf
+from booksmith.pdf import read_pdf
 
 MakePdf = Callable[..., str]
 

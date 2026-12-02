@@ -1,7 +1,7 @@
 import pytest
 
-from pdf2epub.pdf.models import Footnote, Line, Page
-from pdf2epub.pdf.noise import drop_web_credits, is_junk, is_page_number, remove_noise
+from booksmith.pdf.models import Footnote, Line, Page
+from booksmith.pdf.noise import drop_web_credits, is_junk, is_page_number, remove_noise
 
 
 def page(number: int, *rows: tuple[float, str], scanned: bool = True) -> Page:

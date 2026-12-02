@@ -1,8 +1,8 @@
-# PDF2EPUB
+# Booksmith
 
 Converts PDF books into reflowable EPUBs.
 
-A PDF is laid out for a printed page, so it reads badly on a phone or an e-reader. PDF2EPUB
+A PDF is laid out for a printed page, so it reads badly on a phone or an e-reader. Booksmith
 takes the text of a PDF book and rebuilds it as an EPUB that reflows to any screen, with
 chapters, a table of contents and linked notes.
 
@@ -26,10 +26,10 @@ It is made for Georgian books and handles English too.
 
 ## Installation
 
-PDF2EPUB is a Python library. Add it to a project straight from GitHub:
+Booksmith is a Python library. Add it to a project straight from GitHub:
 
 ```sh
-uv add "pdf2epub @ git+https://github.com/andriaberi/PDF2EPUB.git"
+uv add "booksmith @ git+https://github.com/andriaberi/Booksmith.git"
 ```
 
 ### Versions
@@ -38,21 +38,21 @@ Every change to `main` that passes the checks is released on its own, as
 `major.minor.patch` bumped by the commits' prefixes: `feat!:` (or a `BREAKING CHANGE:` line)
 bumps major, `feat:` minor, and anything else patch, while a push of only `docs:`, `chore:`,
 `ci:`, `test:`, `refactor:`, `style:` or `build:` commits releases nothing. Each is a tag and a
-[GitHub release](https://github.com/andriaberi/PDF2EPUB/releases) with its changes
+[GitHub release](https://github.com/andriaberi/Booksmith/releases) with its changes
 listed. To stay on one release, name its tag:
 
 ```sh
-uv add "pdf2epub @ git+https://github.com/andriaberi/PDF2EPUB.git@v1.0.0"
+uv add "booksmith @ git+https://github.com/andriaberi/Booksmith.git@v1.0.0"
 ```
 
-The installed version is `pdf2epub.__version__`.
+The installed version is `booksmith.__version__`.
 
 ## Usage
 
 ### Converting
 
 ```python
-from pdf2epub import ConvertError, Options, convert
+from booksmith import ConvertError, Options, convert
 
 try:
     result = convert(Options(pdf="book.pdf"), "book.epub", progress=print)
@@ -74,7 +74,7 @@ order.
 | `language` | The book's language, such as `"ka"` or `"en"`. Default: detected. |
 | `cover` | A cover image, a path or its bytes, used when the PDF has no cover of its own. |
 | `pictures` | Keep the pictures printed in the book. Default: `True`. |
-| `credit` | Name PDF2EPUB in the EPUB's metadata, as its producer and with the release that wrote it. Readers don't show it. Default: `True`; `write_book` takes it too. |
+| `credit` | Name Booksmith in the EPUB's metadata, as its producer and with the release that wrote it. Readers don't show it. Default: `True`; `write_book` takes it too. |
 
 The EPUB can be written to a path or to a binary file object such as `io.BytesIO`.
 
@@ -83,7 +83,7 @@ The EPUB can be written to a path or to a binary file object such as `io.BytesIO
 To look at the book or change it before it is written, read and write it in two steps:
 
 ```python
-from pdf2epub import Options, read_book, write_book
+from booksmith import Options, read_book, write_book
 
 book = read_book(Options(pdf="book.pdf"))  # the first three steps
 book.metadata.title = "A better title"
@@ -158,13 +158,13 @@ used.
   lines are not. A picture goes between paragraphs, so one printed in the middle of a
   paragraph comes after it. A scanned book's pictures are not kept: each of its pages
   is one.
-- Only languages with a file in `src/pdf2epub/languages/` are detected; for others pass
+- Only languages with a file in `src/booksmith/languages/` are detected; for others pass
   `language`.
 
 ## Languages
 
-The words PDF2EPUB reads books with, such as "თავი" and "Chapter", the contents and
-notes titles, and its own headings, are in `src/pdf2epub/languages/`, one TOML file per
+The words Booksmith reads books with, such as "თავი" and "Chapter", the contents and
+notes titles, and its own headings, are in `src/booksmith/languages/`, one TOML file per
 language named by its code (`ka.toml`, `en.toml`). To add a language, copy one, name it by
 the new code and fill in every field. It is picked up on its own: books in its script are
 detected as it, and its `common` words tell it from other languages in the same script.
@@ -177,7 +177,7 @@ From a clone of the repository:
 make install
 ```
 
-This creates a virtual environment in `.venv` with PDF2EPUB installed from the folder,
+This creates a virtual environment in `.venv` with Booksmith installed from the folder,
 so changes take effect at once. To try a book:
 
 ```sh
@@ -204,11 +204,11 @@ and the [code of conduct](docs/CODE_OF_CONDUCT.md). Security problems go private
 ## License
 
 [GNU AGPL-3.0](LICENSE) or later, with one added term (see [NOTICE](NOTICE)): anything
-that uses PDF2EPUB, including a website built on it, must show its users this credit:
+that uses Booksmith, including a website built on it, must show its users this credit:
 
-> Uses PDF2EPUB by Andria Beridze (https://github.com/andriaberi/PDF2EPUB)
+> Uses Booksmith by Andria Beridze (https://github.com/andriaberi/Booksmith)
 
-Under the AGPL, anyone who shares a program built on PDF2EPUB, or runs one as a service
-for others, must also offer its source under the same license. PyMuPDF, which PDF2EPUB
+Under the AGPL, anyone who shares a program built on Booksmith, or runs one as a service
+for others, must also offer its source under the same license. PyMuPDF, which Booksmith
 reads PDFs with, is AGPL too. The embedded Noto fonts are under the SIL Open Font
-License (`src/pdf2epub/epub/fonts/OFL.txt`).
+License (`src/booksmith/epub/fonts/OFL.txt`).

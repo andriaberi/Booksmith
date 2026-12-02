@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from pdf2epub.book import PictureBlock, TextBlock
-from pdf2epub.cover import Cover
-from pdf2epub.errors import BookError, ConvertError
-from pdf2epub.paragraphs import Paragraph
-from pdf2epub.pdf import Line, Page, Picture
-from pdf2epub.pipeline import (
+from booksmith.book import PictureBlock, TextBlock
+from booksmith.cover import Cover
+from booksmith.errors import BookError, ConvertError
+from booksmith.paragraphs import Paragraph
+from booksmith.pdf import Line, Page, Picture
+from booksmith.pipeline import (
     STEPS,
     Options,
     choose_cover,
@@ -21,7 +21,7 @@ from pdf2epub.pipeline import (
     with_left_out,
     write_book,
 )
-from pdf2epub.structure import Heading, Note, Section
+from booksmith.structure import Heading, Note, Section
 
 
 def test_writes_an_epub(make_pdf: Callable[..., str], tmp_path: Path) -> None:

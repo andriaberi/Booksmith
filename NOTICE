@@ -1,4 +1,4 @@
-PDF2EPUB
+Booksmith
 Copyright (C) 2026 Andria Beridze
 
 This program is free software: you can redistribute it and/or modify it under the
@@ -18,10 +18,10 @@ service that lets users interact with such a work over a network, must preserve
 this attribution and display it where the work's users can see it, such as in its
 Appropriate Legal Notices, an "About" page or a footer:
 
-    Uses PDF2EPUB by Andria Beridze (https://github.com/andriaberi/PDF2EPUB)
+    Uses Booksmith by Andria Beridze (https://github.com/andriaberi/Booksmith)
 
 Embedded fonts
 --------------
 
-The Noto fonts in src/pdf2epub/epub/fonts are under the SIL Open Font License,
-version 1.1 (src/pdf2epub/epub/fonts/OFL.txt).
+The Noto fonts in src/booksmith/epub/fonts are under the SIL Open Font License,
+version 1.1 (src/booksmith/epub/fonts/OFL.txt).

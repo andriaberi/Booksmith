@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pdf2epub"
+name = "booksmith"
 # From the latest release's git tag, "v1.2.0": see the release job in CI.
 dynamic = ["version"]
 description = "A fast, clean Python tool for converting PDF books into well-structured, reflowable EPUBs"
@@ -31,9 +31,9 @@ classifiers = [
 ]
 
 [project.urls]
-Source = "https://github.com/andriaberi/PDF2EPUB"
-Issues = "https://github.com/andriaberi/PDF2EPUB/issues"
-Releases = "https://github.com/andriaberi/PDF2EPUB/releases"
+Source = "https://github.com/andriaberi/Booksmith"
+Issues = "https://github.com/andriaberi/Booksmith/issues"
+Releases = "https://github.com/andriaberi/Booksmith/releases"
 
 [dependency-groups]
 dev = [
@@ -53,9 +53,9 @@ fallback_version = "0"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"pdf2epub" = ["py.typed"]
-"pdf2epub.epub" = ["fonts/*.ttf", "fonts/OFL.txt"]
-"pdf2epub.languages" = ["*.toml"]
+"booksmith" = ["py.typed"]
+"booksmith.epub" = ["fonts/*.ttf", "fonts/OFL.txt"]
+"booksmith.languages" = ["*.toml"]
 
 # Ruff
 

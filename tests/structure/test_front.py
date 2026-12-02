@@ -1,7 +1,7 @@
-from pdf2epub.paragraphs import Paragraph
-from pdf2epub.pdf import Line
-from pdf2epub.structure import Heading, Section
-from pdf2epub.structure.front import (
+from booksmith.paragraphs import Paragraph
+from booksmith.pdf import Line
+from booksmith.structure import Heading, Section
+from booksmith.structure.front import (
     drop_front_matter,
     drop_prefaces,
     drop_repeated_title,

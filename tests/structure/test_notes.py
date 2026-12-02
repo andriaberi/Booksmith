@@ -1,6 +1,6 @@
-from pdf2epub.paragraphs import Paragraph
-from pdf2epub.pdf import Footnote
-from pdf2epub.structure import Heading, Note, Section, extract_notes, link_footnotes
+from booksmith.paragraphs import Paragraph
+from booksmith.pdf import Footnote
+from booksmith.structure import Heading, Note, Section, extract_notes, link_footnotes
 
 
 def section(*texts: str) -> Section:

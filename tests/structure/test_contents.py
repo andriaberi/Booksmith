@@ -1,5 +1,5 @@
-from pdf2epub.pdf import Line, Page
-from pdf2epub.structure import drop_printed_contents, printed_contents
+from booksmith.pdf import Line, Page
+from booksmith.structure import drop_printed_contents, printed_contents
 
 
 def page(number: int, texts: list[str]) -> Page:

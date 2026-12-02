@@ -1,6 +1,6 @@
 from typing import Any
 
-from pdf2epub.pdf.fonts import UNKNOWN, has_unknown, lost_letter, restore_letters, type_letters
+from booksmith.pdf.fonts import UNKNOWN, has_unknown, lost_letter, restore_letters, type_letters
 
 
 def page(font: str, letters: list[str]) -> list[dict[str, Any]]:

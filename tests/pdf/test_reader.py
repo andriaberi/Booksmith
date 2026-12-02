@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from pdf2epub.pdf import Line, ReadError, read_pdf
-from pdf2epub.pdf.reader import merge_rows, metadata_text
+from booksmith.pdf import Line, ReadError, read_pdf
+from booksmith.pdf.reader import merge_rows, metadata_text
 
 MakePdf = Callable[..., str]
 

@@ -4,13 +4,13 @@ from typing import Any
 
 import pytest
 
-from pdf2epub.book import Book, HeadingBlock, PictureBlock, TextBlock, without_marks
-from pdf2epub.cover import Cover
-from pdf2epub.epub import Metadata
-from pdf2epub.errors import BookError, ConvertError
-from pdf2epub.paragraphs import Paragraph
-from pdf2epub.pdf import Line, Picture
-from pdf2epub.structure import Heading, Note, Section
+from booksmith.book import Book, HeadingBlock, PictureBlock, TextBlock, without_marks
+from booksmith.cover import Cover
+from booksmith.epub import Metadata
+from booksmith.errors import BookError, ConvertError
+from booksmith.paragraphs import Paragraph
+from booksmith.pdf import Line, Picture
+from booksmith.structure import Heading, Note, Section
 
 ONE = Note("note-1", "1", "The first volume's note.")
 OTHER_ONE = Note("note-2", "1", "The second volume's note.")
@@ -241,9 +241,9 @@ def test_broken_data_is_refused(change: Callable[[dict[str, Any]], object], mess
 
 
 def test_block_kinds_are_exported() -> None:
-    import pdf2epub
+    import booksmith
 
-    assert (pdf2epub.HeadingBlock, pdf2epub.TextBlock) == (HeadingBlock, TextBlock)
+    assert (booksmith.HeadingBlock, booksmith.TextBlock) == (HeadingBlock, TextBlock)
 
 
 def test_bad_book_data_is_a_conversion_error_too() -> None:

@@ -2,15 +2,15 @@ from pathlib import Path
 
 import pytest
 
-from pdf2epub.languages import (
+from booksmith.languages import (
     LANGUAGES,
     LanguageFileError,
     epub_heading,
     read_language,
     read_languages,
 )
-from pdf2epub.pdf.language import detect_language
-from pdf2epub.pdf.models import Line, Page
+from booksmith.pdf.language import detect_language
+from booksmith.pdf.models import Line, Page
 
 FRENCH = """
 name = "French"

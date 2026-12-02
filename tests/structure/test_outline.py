@@ -1,6 +1,6 @@
-from pdf2epub.paragraphs import Paragraph
-from pdf2epub.pdf import Line, OutlineEntry
-from pdf2epub.structure.outline import entry_headings, outline_headings
+from booksmith.paragraphs import Paragraph
+from booksmith.pdf import Line, OutlineEntry
+from booksmith.structure.outline import entry_headings, outline_headings
 
 
 def matched(paragraphs: list[Paragraph], outline: list[OutlineEntry]) -> dict[int, tuple[int, int]]:

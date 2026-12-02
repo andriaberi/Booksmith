@@ -1,9 +1,9 @@
 import pytest
 
-from pdf2epub.labels import fix_label, is_section_name, label_level, numeral_value, split_label
-from pdf2epub.paragraphs import Paragraph
-from pdf2epub.pdf import Line, OutlineEntry, Page
-from pdf2epub.structure import Heading, build_sections
+from booksmith.labels import fix_label, is_section_name, label_level, numeral_value, split_label
+from booksmith.paragraphs import Paragraph
+from booksmith.pdf import Line, OutlineEntry, Page
+from booksmith.structure import Heading, build_sections
 
 LEFT, RIGHT = 45.0, 385.0
 

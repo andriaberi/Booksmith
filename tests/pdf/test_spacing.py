@@ -1,4 +1,4 @@
-from pdf2epub.pdf.spacing import (
+from booksmith.pdf.spacing import (
     Glyph,
     lacks_spaces,
     learn_advances,

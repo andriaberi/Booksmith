@@ -30,8 +30,8 @@
 ### Task 1: `credits` metadata field
 
 **Files:**
-- Modify: `src/pdf2epub/epub/models.py` (add field after `publisher`)
-- Modify: `src/pdf2epub/book.py:179` (add `"credits"` to the text-or-none loop)
+- Modify: `src/booksmith/epub/models.py` (add field after `publisher`)
+- Modify: `src/booksmith/book.py:179` (add `"credits"` to the text-or-none loop)
 - Test: `tests/test_book.py`
 
 **Interfaces:**
@@ -46,11 +46,11 @@
 ### Task 2: Credits page
 
 **Files:**
-- Modify: `src/pdf2epub/languages/__init__.py:21` (`HEADINGS` gains `"credits"`)
-- Modify: `src/pdf2epub/languages/en.toml`, `ka.toml` (`[headings]` gains `credits`)
-- Modify: `src/pdf2epub/epub/pages.py` (new `credits_page`)
-- Modify: `src/pdf2epub/epub/writer.py` (write, manifest, spine, toc)
-- Modify: `src/pdf2epub/epub/style.py` (`.credits` styles after `.titlepage`)
+- Modify: `src/booksmith/languages/__init__.py:21` (`HEADINGS` gains `"credits"`)
+- Modify: `src/booksmith/languages/en.toml`, `ka.toml` (`[headings]` gains `credits`)
+- Modify: `src/booksmith/epub/pages.py` (new `credits_page`)
+- Modify: `src/booksmith/epub/writer.py` (write, manifest, spine, toc)
+- Modify: `src/booksmith/epub/style.py` (`.credits` styles after `.titlepage`)
 - Test: `tests/epub/test_writer.py`
 
 **Interfaces:**
@@ -63,7 +63,7 @@
 def test_credits_get_a_spaced_page_at_the_end(tmp_path: Path) -> None:
     metadata = replace(
         METADATA,
-        credits="Cover design\nNino & K.\r\n\r\n  \n\nMade with\nPDF2EPUB",
+        credits="Cover design\nNino & K.\r\n\r\n  \n\nMade with\nBooksmith",
         rights="CC BY-SA 4.0",
     )
     note = Note("note-1", "1", "შენიშვნა.")

@@ -1,5 +1,5 @@
-from pdf2epub.paragraphs import Paragraph, build_paragraphs
-from pdf2epub.pdf import Line, Page, Picture
+from booksmith.paragraphs import Paragraph, build_paragraphs
+from booksmith.pdf import Line, Page, Picture
 
 LEFT = 45.0
 RIGHT = 385.0

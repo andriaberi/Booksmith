@@ -3,8 +3,8 @@ from collections.abc import Callable
 import pymupdf
 import pytest
 
-from pdf2epub.errors import ConvertError
-from pdf2epub.pdf import render_page
+from booksmith.errors import ConvertError
+from booksmith.pdf import render_page
 
 
 def test_page_as_png_of_the_width_asked(make_pdf: Callable[..., str]) -> None:

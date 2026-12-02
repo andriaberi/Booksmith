@@ -1,13 +1,13 @@
-# Contributing to PDF2EPUB
+# Contributing to Booksmith
 
-Thank you for helping. PDF2EPUB is under the GNU AGPL, version 3 or later (see
+Thank you for helping. Booksmith is under the GNU AGPL, version 3 or later (see
 [LICENSE](../LICENSE) and [NOTICE](../NOTICE)), and so is every contribution to it.
 Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md); security
 problems go privately, as [SECURITY.md](SECURITY.md) says, not in an issue.
 
 ## Sign off your commits
 
-PDF2EPUB uses the [Developer Certificate of Origin](https://developercertificate.org/) (DCO)
+Booksmith uses the [Developer Certificate of Origin](https://developercertificate.org/) (DCO)
 instead of a contributor license agreement. By signing off a commit you certify the
 following:
 

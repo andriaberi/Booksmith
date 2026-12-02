@@ -6,11 +6,11 @@ from xml.etree import ElementTree
 
 import pytest
 
-from pdf2epub.cover import Cover
-from pdf2epub.epub import Metadata, write_epub
-from pdf2epub.paragraphs import Paragraph
-from pdf2epub.pdf import Line
-from pdf2epub.structure import Heading, Note, Section
+from booksmith.cover import Cover
+from booksmith.epub import Metadata, write_epub
+from booksmith.paragraphs import Paragraph
+from booksmith.pdf import Line
+from booksmith.structure import Heading, Note, Section
 
 METADATA = Metadata(title="საბრალონი", author="ვიქტორ ჰიუგო", language="ka", identifier="urn:x")
 
@@ -127,13 +127,13 @@ def test_cover_comes_first(tmp_path: Path) -> None:
     minidom.parseString(page)
 
 
-def test_metadata_credits_pdf2epub_as_the_producer(tmp_path: Path) -> None:
+def test_metadata_credits_booksmith_as_the_producer(tmp_path: Path) -> None:
     opf = written(tmp_path).read("EPUB/content.opf").decode()
 
-    assert '<dc:contributor id="producer">PDF2EPUB</dc:contributor>' in opf
+    assert '<dc:contributor id="producer">Booksmith</dc:contributor>' in opf
     assert '<meta refines="#producer" property="role" scheme="marc:relators">bkp</meta>' in opf
-    assert '<meta name="generator" content="PDF2EPUB ' in opf
-    assert "https://github.com/andriaberi/PDF2EPUB" in opf
+    assert '<meta name="generator" content="Booksmith ' in opf
+    assert "https://github.com/andriaberi/Booksmith" in opf
     assert opf.count("<dc:creator>") == 1
 
 
@@ -175,7 +175,7 @@ def test_credit_can_be_left_out(tmp_path: Path) -> None:
     write_epub(path, SECTIONS, METADATA, credit=False)
     opf = zipfile.ZipFile(path).read("EPUB/content.opf").decode()
 
-    assert "PDF2EPUB" not in opf
+    assert "Booksmith" not in opf
     assert "dc:contributor" not in opf
 
 
@@ -251,7 +251,7 @@ def test_book_without_headings_is_listed_by_its_title(tmp_path: Path) -> None:
 def test_long_section_goes_on_over_several_pages(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr("pdf2epub.epub.writer.MAX_PAGE_TEXT", 15)
+    monkeypatch.setattr("booksmith.epub.writer.MAX_PAGE_TEXT", 15)
     first, second = Note("note-1", "1", "პირველი."), Note("note-2", "2", "მეორე.")
     chapter = Section(
         Heading(1, "თავი პირველი"),

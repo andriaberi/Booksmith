@@ -18,7 +18,7 @@ notes if you'd like to be.
 
 ## What counts
 
-PDF2EPUB reads PDFs from anyone, so a PDF that makes it do harm counts: writing outside
+Booksmith reads PDFs from anyone, so a PDF that makes it do harm counts: writing outside
 the EPUB, putting markup or scripts from the PDF into the EPUB unescaped, or running for
 hours or taking all the memory on a small file.
 

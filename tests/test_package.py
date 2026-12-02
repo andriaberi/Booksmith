@@ -1,6 +1,6 @@
-import pdf2epub
+import booksmith
 
 
 def test_has_a_version() -> None:
-    assert isinstance(pdf2epub.__version__, str)
-    assert pdf2epub.__version__
+    assert isinstance(booksmith.__version__, str)
+    assert booksmith.__version__

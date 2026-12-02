@@ -2,7 +2,7 @@
 
 ## Why
 
-Books made with pdf2epub will be published. A published book should show its credits
+Books made with booksmith will be published. A published book should show its credits
 (cover design, editing, the tool that made it…) and its license to readers. Today
 `rights` and `source` exist only in the hidden package metadata, which most reading
 apps never show.

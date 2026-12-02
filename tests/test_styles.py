@@ -1,7 +1,7 @@
 import pytest
 
-from pdf2epub.pdf import Line
-from pdf2epub.styles import styled_html, styled_text
+from booksmith.pdf import Line
+from booksmith.styles import styled_html, styled_text
 
 
 def line(text: str, runs: list[tuple[str, str]] | None = None) -> Line:
