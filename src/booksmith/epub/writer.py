@@ -13,7 +13,7 @@ from booksmith.structure import Heading, Note, Section
 
 from .models import Metadata
 from .navigation import entries, nav_document, ncx_document
-from .pages import cover_page, notes_page, section_page, title_page
+from .pages import colophon_page, cover_page, notes_page, section_page, title_page
 from .style import STYLESHEET
 
 CONTAINER = """\
@@ -36,6 +36,7 @@ FONTS = [
 
 
 NOTES_FILE = "notes.xhtml"
+COLOPHON_FILE = "about.xhtml"
 SOURCE_URL = "https://github.com/andriaberi/Booksmith"
 try:
     VERSION = version("booksmith")
@@ -70,6 +71,9 @@ def write_epub(
     }
     if notes:
         toc.append((1, Heading(1, notes_heading), NOTES_FILE))
+    colophon = colophon_page(metadata)
+    if colophon:
+        toc.append((1, Heading(1, epub_heading("colophon", metadata.language)), COLOPHON_FILE))
 
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as epub:
         # The mimetype must come first and stay uncompressed.
@@ -78,7 +82,13 @@ def write_epub(
         epub.writestr(
             "EPUB/content.opf",
             package_document(
-                files, metadata, cover is not None, bool(notes), credit, list(pictures.values())
+                files,
+                metadata,
+                cover is not None,
+                bool(notes),
+                credit,
+                list(pictures.values()),
+                colophon is not None,
             ),
         )
         epub.writestr("EPUB/style.css", STYLESHEET)
@@ -101,6 +111,8 @@ def write_epub(
                 notes, note_sources(sections, files), notes_heading, metadata.language
             )
             epub.writestr(f"EPUB/{NOTES_FILE}", page)
+        if colophon:
+            epub.writestr(f"EPUB/{COLOPHON_FILE}", colophon)
 
 
 def split_long(section: Section) -> list[Section]:
@@ -144,6 +156,7 @@ def package_document(
     has_notes: bool,
     credit: bool,
     pictures: list[str],
+    has_colophon: bool,
 ) -> str:
     modified = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     creator = f"<dc:creator>{escape(metadata.author)}</dc:creator>\n" if metadata.author else ""
@@ -182,6 +195,9 @@ def package_document(
         f'\n<item id="notes" href="{NOTES_FILE}" media-type="{XHTML}"/>' if has_notes else ""
     )
     notes_spine = '\n<itemref idref="notes"/>' if has_notes else ""
+    if has_colophon:
+        notes_item += f'\n<item id="colophon" href="{COLOPHON_FILE}" media-type="{XHTML}"/>'
+        notes_spine += '\n<itemref idref="colophon"/>'
 
     return f"""\
 <?xml version="1.0" encoding="utf-8"?>

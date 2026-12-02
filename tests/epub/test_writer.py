@@ -278,3 +278,38 @@ def test_italics_and_bold_are_kept(tmp_path: Path) -> None:
     write_epub(path, sections, METADATA)
     page = zipfile.ZipFile(path).read("EPUB/text/section-0001.xhtml").decode()
     assert "<p>A <em>very</em> good day &amp; <strong>not</strong> over.</p>" in page
+
+
+def test_colophon_gets_a_spaced_page_at_the_end(tmp_path: Path) -> None:
+    metadata = replace(
+        METADATA,
+        colophon="Cover design\nNino & K.\r\n\r\n  \n\nMade with\nBooksmith",
+        rights="CC BY-SA 4.0",
+    )
+    note = Note("note-1", "1", "შენიშვნა.")
+    path = tmp_path / "book.epub"
+    write_epub(path, SECTIONS, metadata, notes=[note])
+    epub = zipfile.ZipFile(path)
+    page = epub.read("EPUB/about.xhtml").decode()
+    minidom.parseString(page)
+    assert "<h1>ამ გამოცემის შესახებ</h1>" in page
+    assert page.count("<p") == 3
+    assert "<p>Cover design<br/>Nino &amp; K.</p>" in page
+    assert page.index("Made with") < page.index('<p class="rights">CC BY-SA 4.0</p>')
+    opf = epub.read("EPUB/content.opf").decode()
+    assert opf.index('<itemref idref="notes"/>') < opf.index('<itemref idref="colophon"/>')
+    nav = epub.read("EPUB/nav.xhtml").decode()
+    assert nav.index('href="notes.xhtml"') < nav.index('href="about.xhtml"')
+
+
+def test_rights_alone_make_a_colophon_page(tmp_path: Path) -> None:
+    path = tmp_path / "book.epub"
+    write_epub(path, SECTIONS, replace(METADATA, colophon=" \n\n ", rights="Public domain"))
+    page = zipfile.ZipFile(path).read("EPUB/about.xhtml").decode()
+    assert page.count("<p") == 1
+
+
+def test_no_colophon_page_without_colophon_or_rights(tmp_path: Path) -> None:
+    epub = written(tmp_path)
+    assert "EPUB/about.xhtml" not in epub.namelist()
+    assert "colophon" not in epub.read("EPUB/content.opf").decode()

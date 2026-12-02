@@ -18,7 +18,7 @@ WORD_LISTS = (
     "the_end",
     "website",
 )
-HEADINGS = ("contents", "notes", "translator")  # words the EPUB writes
+HEADINGS = ("contents", "notes", "translator", "colophon")  # words the EPUB writes
 
 
 class LanguageFileError(ValueError):

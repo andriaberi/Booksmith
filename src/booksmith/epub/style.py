@@ -233,6 +233,23 @@ section.cover svg {
   font-size: 0.9em;
 }
 
+/* About this edition */
+
+.colophon {
+  text-align: center;
+}
+
+.colophon p {
+  text-align: center;
+  text-indent: 0;
+  margin: 0 0 2em;
+}
+
+.colophon .rights {
+  margin-top: 3em;
+  font-size: 0.9em;
+}
+
 /* Contents */
 
 nav h1 {

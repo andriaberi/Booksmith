@@ -137,6 +137,27 @@ def notes_page(notes: list[Note], sources: dict[str, str], title: str, language:
     return page(title, "\n".join(parts), language)
 
 
+def colophon_page(metadata: Metadata) -> str | None:
+    parts = [part.strip() for part in re.split(r"\r?\n\s*\n", metadata.colophon or "")]
+    blocks = [
+        "<p>" + "<br/>".join(escape(line.strip()) for line in part.splitlines()) + "</p>"
+        for part in parts
+        if part
+    ]
+    if metadata.rights and metadata.rights.strip():
+        blocks.append(f'<p class="rights">{escape(metadata.rights.strip())}</p>')
+    if not blocks:
+        return None
+    title = epub_heading("colophon", metadata.language)
+    body = [
+        '<section class="colophon" epub:type="colophon">',
+        f"<h1>{escape(title)}</h1>",
+        *blocks,
+        "</section>",
+    ]
+    return page(title, "\n".join(body), metadata.language)
+
+
 def heading_html(heading: Heading) -> str:
     tag = f"h{min(heading.level, 3)}"
     if not heading.title:

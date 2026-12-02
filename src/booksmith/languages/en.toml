@@ -24,5 +24,6 @@ chapter = ["chapter"]
 contents = "Contents"
 notes = "Notes"
 translator = "Translated by"
+colophon = "About this edition"
 
 [romanisation]

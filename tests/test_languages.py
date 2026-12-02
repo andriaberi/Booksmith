@@ -36,6 +36,7 @@ chapter = ["chapitre"]
 contents = "Table des matières"
 notes = "Notes"
 translator = "Traduit par"
+colophon = "À propos de cette édition"
 
 [romanisation]
 """
