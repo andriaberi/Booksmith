@@ -176,7 +176,15 @@ class Book:
         for name in ("title", "language", "identifier"):
             if not is_text(getattr(metadata, name)):
                 found.append(f"the book needs a {name}")
-        for name in ("author", "translator", "source", "rights", "description", "publisher"):
+        for name in (
+            "author",
+            "translator",
+            "source",
+            "rights",
+            "description",
+            "publisher",
+            "colophon",
+        ):
             if not is_text_or_none(getattr(metadata, name)):
                 found.append(f"the {name} must be text")
         if metadata.date is not None and not (

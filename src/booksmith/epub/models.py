@@ -14,3 +14,4 @@ class Metadata:
     rights: str | None = None
     description: str | None = None
     publisher: str | None = None
+    colophon: str | None = None  # the end page's text: parts split by blank lines
