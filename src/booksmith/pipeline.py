@@ -8,21 +8,23 @@ from pathlib import Path
 from typing import IO
 
 from booksmith.book import GIVEN_COVER, NO_COVER, PDF_COVER, Book
-from booksmith.cover import Cover, find_cover, load_cover
-from booksmith.epub import Metadata, write_epub
+from booksmith.cleanup import book_language, drop_printed_contents, remove_noise
 from booksmith.errors import BookError, ConvertError
-from booksmith.paragraphs import Paragraph, build_paragraphs
-from booksmith.pdf import Page, read_pdf
-from booksmith.structure import (
+from booksmith.layout import (
+    Paragraph,
     Section,
+    build_paragraphs,
     build_sections,
     drop_front_matter,
-    drop_printed_contents,
     extract_notes,
     link_footnotes,
     printed_contents,
     title_page_spelling,
 )
+from booksmith.output.cover import Cover, find_cover, load_cover
+from booksmith.output.epub import Metadata, write_epub
+from booksmith.page import Page
+from booksmith.sources.pdf import read_pdf
 
 STEPS = ("Reading the PDF", "Finding paragraphs", "Finding chapters", "Writing the EPUB")
 READING, PARAGRAPHS, CHAPTERS, WRITING = STEPS
@@ -64,6 +66,8 @@ def read_book(options: Options, progress: Callable[[str], None] = lambda step: N
     fallback_cover = load_cover(options.cover) if options.cover else None
     progress(READING)
     pdf_book = read_pdf(options.pdf, options.pages, options.pictures)
+    pdf_book.pages = remove_noise(pdf_book.pages)
+    pdf_book.language = book_language(pdf_book.language, pdf_book.pages)
 
     progress(PARAGRAPHS)
     pages = drop_printed_contents(pdf_book.pages)

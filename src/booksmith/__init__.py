@@ -5,7 +5,6 @@ from importlib.metadata import PackageNotFoundError, version
 
 from booksmith.book import Book, HeadingBlock, PictureBlock, TextBlock
 from booksmith.errors import BookError, ConvertError
-from booksmith.pdf import render_page
 from booksmith.pipeline import (
     STEPS,
     Options,
@@ -14,6 +13,7 @@ from booksmith.pipeline import (
     read_book,
     write_book,
 )
+from booksmith.sources.pdf import render_page
 
 try:
     __version__ = version("booksmith")

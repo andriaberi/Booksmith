@@ -29,7 +29,7 @@ class LanguageFileError(ValueError):
 class Language:
     code: str
     name: str
-    script: str  # as pdf.text.script_of names it: "GEORGIAN"
+    script: str  # as page.text.script_of names it: "GEORGIAN"
     words: dict[str, list[str]]
     divisions: dict[str, int]
     headings: dict[str, str]

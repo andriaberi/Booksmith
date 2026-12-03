@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from booksmith.cleanup.language import detect_language
 from booksmith.languages import (
     LANGUAGES,
     LanguageFileError,
@@ -9,8 +10,7 @@ from booksmith.languages import (
     read_language,
     read_languages,
 )
-from booksmith.pdf.language import detect_language
-from booksmith.pdf.models import Line, Page
+from booksmith.page.models import Line, Page
 
 FRENCH = """
 name = "French"

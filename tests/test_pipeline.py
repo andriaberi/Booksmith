@@ -6,10 +6,10 @@ from pathlib import Path
 import pytest
 
 from booksmith.book import PictureBlock, TextBlock
-from booksmith.cover import Cover
 from booksmith.errors import BookError, ConvertError
-from booksmith.paragraphs import Paragraph
-from booksmith.pdf import Line, Page, Picture
+from booksmith.layout import Heading, Note, Paragraph, Section
+from booksmith.output.cover import Cover
+from booksmith.page import Line, Page, Picture
 from booksmith.pipeline import (
     STEPS,
     Options,
@@ -21,7 +21,6 @@ from booksmith.pipeline import (
     with_left_out,
     write_book,
 )
-from booksmith.structure import Heading, Note, Section
 
 
 def test_writes_an_epub(make_pdf: Callable[..., str], tmp_path: Path) -> None:

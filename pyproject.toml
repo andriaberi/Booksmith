@@ -54,7 +54,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "booksmith" = ["py.typed"]
-"booksmith.epub" = ["fonts/*.ttf", "fonts/OFL.txt"]
+"booksmith.output.epub" = ["fonts/*.ttf", "fonts/OFL.txt"]
 "booksmith.languages" = ["*.toml"]
 
 # Ruff
