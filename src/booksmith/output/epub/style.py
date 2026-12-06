@@ -245,11 +245,6 @@ section.cover svg {
   margin: 0 0 2em;
 }
 
-.colophon .rights {
-  margin-top: 3em;
-  font-size: 0.9em;
-}
-
 /* Contents */
 
 nav h1 {

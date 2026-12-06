@@ -144,8 +144,6 @@ def colophon_page(metadata: Metadata) -> str | None:
         for part in parts
         if part
     ]
-    if metadata.rights and metadata.rights.strip():
-        blocks.append(f'<p class="rights">{escape(metadata.rights.strip())}</p>')
     if not blocks:
         return None
     title = epub_heading("colophon", metadata.language)

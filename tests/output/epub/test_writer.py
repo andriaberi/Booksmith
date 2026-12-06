@@ -292,23 +292,19 @@ def test_colophon_gets_a_spaced_page_at_the_end(tmp_path: Path) -> None:
     page = epub.read("EPUB/about.xhtml").decode()
     minidom.parseString(page)
     assert "<h1>გამოცემის შესახებ</h1>" in page
-    assert page.count("<p") == 3
+    assert page.count("<p") == 2
     assert "<p>Cover design<br/>Nino &amp; K.</p>" in page
-    assert page.index("Made with") < page.index('<p class="rights">CC BY-SA 4.0</p>')
+    # The rights stay in the metadata only; the end page has just what was written.
+    assert "CC BY-SA 4.0" not in page
     opf = epub.read("EPUB/content.opf").decode()
     assert opf.index('<itemref idref="notes"/>') < opf.index('<itemref idref="colophon"/>')
     nav = epub.read("EPUB/nav.xhtml").decode()
     assert nav.index('href="notes.xhtml"') < nav.index('href="about.xhtml"')
 
 
-def test_rights_alone_make_a_colophon_page(tmp_path: Path) -> None:
+def test_no_colophon_page_without_colophon_even_with_rights(tmp_path: Path) -> None:
     path = tmp_path / "book.epub"
     write_epub(path, SECTIONS, replace(METADATA, colophon=" \n\n ", rights="Public domain"))
-    page = zipfile.ZipFile(path).read("EPUB/about.xhtml").decode()
-    assert page.count("<p") == 1
-
-
-def test_no_colophon_page_without_colophon_or_rights(tmp_path: Path) -> None:
-    epub = written(tmp_path)
+    epub = zipfile.ZipFile(path)
     assert "EPUB/about.xhtml" not in epub.namelist()
     assert "colophon" not in epub.read("EPUB/content.opf").decode()

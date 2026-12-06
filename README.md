@@ -131,8 +131,9 @@ given.
 ### Keeping the book between requests
 
 `book.to_dict()` gives the book as JSON-able data, and `Book.from_dict(data)` reads it
-back. Data of another version, or with a part missing or of the wrong kind, raises
-`BookError`.
+back. Fields it doesn't know are ignored and missing optional ones get their defaults, so
+data from a newer or older Booksmith still reads; data of another version, or with a
+required part missing or of the wrong kind, raises `BookError`.
 
 `book.problems()` lists what an edit has broken, such as a heading without a label, an
 unknown role or nothing left to write; `write_book` refuses a book with problems.
