@@ -186,6 +186,9 @@ class Book:
         ):
             if not is_text_or_none(getattr(metadata, name)):
                 found.append(f"the {name} must be text")
+        categories = metadata.categories
+        if not isinstance(categories, list) or not all(is_text(c) for c in categories):
+            found.append("the categories must be a list of words")
         if metadata.date is not None and not (
             isinstance(metadata.date, str) and DATE.fullmatch(metadata.date)
         ):

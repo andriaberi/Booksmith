@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -15,3 +15,5 @@ class Metadata:
     description: str | None = None
     publisher: str | None = None
     colophon: str | None = None  # the end page's text: parts split by blank lines
+    # What kind of book it is, as words the library chooses: "story", "poetry"
+    categories: list[str] = field(default_factory=list)

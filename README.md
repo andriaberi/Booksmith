@@ -126,7 +126,8 @@ Six more are never guessed and are left empty, to be filled in by a person: `dat
 original's, `"1884"`, `"1884-05"` or `"1884-05-23"`), `translator`, `source` (the edition
 the text follows), `rights`, `description` and `publisher`. The EPUB names whichever are
 set, and its title page shows the translator, the year and, at its foot, the publisher as
-given.
+given. `categories` is a list of words the library chooses, such as `["story"]`, and
+the EPUB names each as a subject.
 
 ### Keeping the book between requests
 

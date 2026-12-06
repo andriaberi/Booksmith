@@ -308,3 +308,10 @@ def test_no_colophon_page_without_colophon_even_with_rights(tmp_path: Path) -> N
     epub = zipfile.ZipFile(path)
     assert "EPUB/about.xhtml" not in epub.namelist()
     assert "colophon" not in epub.read("EPUB/content.opf").decode()
+
+
+def test_categories_become_subjects(tmp_path: Path) -> None:
+    path = tmp_path / "book.epub"
+    write_epub(path, SECTIONS, replace(METADATA, categories=["story", "R&D"]))
+    opf = zipfile.ZipFile(path).read("EPUB/content.opf").decode()
+    assert "<dc:subject>story</dc:subject>" in opf and "<dc:subject>R&amp;D</dc:subject>" in opf

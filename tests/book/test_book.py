@@ -396,3 +396,14 @@ def test_a_picture_must_be_a_jpeg() -> None:
     assert book.problems() == [
         "block 'b2': a picture must be a JPEG image with its width and height"
     ]
+
+
+def test_categories_read_back_and_must_be_words() -> None:
+    book = sample_book()
+    book.metadata.categories = ["story", "historical"]
+    data = book.to_dict()
+    assert Book.from_dict(data).metadata.categories == ["story", "historical"]
+    del data["metadata"]["categories"]
+    assert Book.from_dict(data).metadata.categories == []
+    book.metadata.categories = ["story", 3]  # type: ignore[list-item]
+    assert "the categories must be a list of words" in book.problems()

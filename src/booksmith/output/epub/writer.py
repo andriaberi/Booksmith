@@ -167,6 +167,8 @@ def package_document(
     for name in ("date", "publisher", "source", "rights", "description"):
         if value := getattr(metadata, name):
             creator += f"<dc:{name}>{escape(value)}</dc:{name}>\n"
+    for category in metadata.categories:
+        creator += f"<dc:subject>{escape(category)}</dc:subject>\n"
     items = "\n".join(
         f'<item id="s{number}" href="{file}" media-type="{XHTML}"/>'
         for number, file in enumerate(files, start=1)
