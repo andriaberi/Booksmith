@@ -218,6 +218,25 @@ def test_library_metadata_reads_back_and_may_be_missing() -> None:
     assert Book.from_dict(data).metadata.colophon is None
 
 
+def test_unknown_fields_are_ignored_and_missing_optional_ones_defaulted() -> None:
+    book = sample_book()
+    data = book.to_dict()
+    data["category"] = "prose"
+    data["metadata"]["category"] = "prose"
+    data["blocks"][0]["colour"] = "red"
+    data["notes"][0]["checked"] = True
+    assert Book.from_dict(data) == book
+    for key in ("notes", "cover", "cover_source", "include_notes"):
+        del data[key]
+    bare = Book.from_dict(data)
+    assert (bare.notes, bare.cover, bare.cover_source, bare.include_notes) == (
+        [],
+        None,
+        "no cover",
+        True,
+    )
+
+
 def test_other_version_is_refused() -> None:
     data = sample_book().to_dict()
     data["version"] = 2
@@ -230,7 +249,6 @@ def test_other_version_is_refused() -> None:
     [
         (lambda d: d["blocks"][0].update(type="image"), "unknown block type"),
         (lambda d: d["blocks"][0].pop("text"), "bad book data"),
-        (lambda d: d["blocks"][0].update(colour="red"), "bad book data"),
         (lambda d: d.pop("metadata"), "bad book data"),
         (lambda d: d["cover"].update(data="not base64!"), "bad book data"),
     ],

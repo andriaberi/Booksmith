@@ -1,7 +1,7 @@
 import base64
 import re
 from collections.abc import Collection
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from typing import Any
 
 from booksmith.book.styles import styled_text
@@ -239,16 +239,16 @@ class Book:
             raise BookError(f"book data of version {data.get('version')}, not {VERSION}")
         try:
             cover = None
-            if data["cover"]:
+            if data.get("cover"):
                 image = data["cover"]
                 cover = Cover(base64.b64decode(image["data"]), image["width"], image["height"])
             return cls(
-                Metadata(**data["metadata"]),
+                Metadata(**known(Metadata, data["metadata"])),
                 [read_block(block) for block in data["blocks"]],
-                [Note(**note) for note in data["notes"]],
+                [Note(**known(Note, note)) for note in data.get("notes", [])],
                 cover,
-                data["cover_source"],
-                data["include_notes"],
+                data.get("cover_source", PDF_COVER if cover else NO_COVER),
+                data.get("include_notes", True),
             )
         except (KeyError, TypeError, ValueError) as e:
             raise BookError(f"bad book data: {e!r}") from None
@@ -260,14 +260,21 @@ def block_data(block: HeadingBlock | TextBlock | PictureBlock) -> dict[str, Any]
     return {"type": "heading" if isinstance(block, HeadingBlock) else "text", **asdict(block)}
 
 
+def known(cls: type, data: dict[str, Any]) -> dict[str, Any]:
+    """`data` without the fields `cls` doesn't have, so data written by a newer
+    Booksmith still reads; missing optional fields take their defaults."""
+    names = {f.name for f in fields(cls)}
+    return {key: value for key, value in data.items() if key in names}
+
+
 def read_block(data: dict[str, Any]) -> HeadingBlock | TextBlock | PictureBlock:
-    fields = {key: value for key, value in data.items() if key != "type"}
     if data.get("type") == "heading":
-        return HeadingBlock(**fields)
+        return HeadingBlock(**known(HeadingBlock, data))
     if data.get("type") == "text":
-        return TextBlock(**fields)
+        return TextBlock(**known(TextBlock, data))
     if data.get("type") == "picture":
-        return PictureBlock(**{**fields, "data": base64.b64decode(fields["data"])})
+        values = known(PictureBlock, data)
+        return PictureBlock(**{**values, "data": base64.b64decode(values["data"])})
     raise BookError(f"unknown block type {data.get('type')!r}")
 
 
