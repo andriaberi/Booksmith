@@ -200,10 +200,9 @@ def chapters_at_breaks(sections: list[Section]) -> list[Section]:
     if len(breaks) < MIN_BREAKS:
         return sections
 
+    most = min(TITLE_PAGE_LINES, len(paragraphs) - 1)
     title_page = 0
-    while title_page < min(TITLE_PAGE_LINES, len(paragraphs) - 1) and is_title_line(
-        paragraphs[title_page].text
-    ):
+    while title_page < most and is_title_line(paragraphs[title_page].text):
         title_page += 1
     starts = [title_page, *(index for index in breaks if index > title_page)]
     chapters = [Section(None, paragraphs[:title_page])] if title_page else []

@@ -26,13 +26,11 @@ def nav_document(toc: list[Entry], language: str) -> str:
             lines.append("<ol>")
         else:
             lines.append("</li>")
-            for _ in range(depth - level):
-                lines.append("</ol></li>")
+            lines.extend("</ol></li>" for _ in range(depth - level))
         group = index + 1 < len(toc) and toc[index + 1][0] > heading.level
         lines.append(f"<li{' class="group"' if group else ''}>{contents_link(heading, file)}")
         depth = level
-    for _ in range(depth):
-        lines.append("</li></ol>")
+    lines.extend("</li></ol>" for _ in range(depth))
     lines.append("</nav>")
     return page(title, "\n".join(lines), language)
 
@@ -45,12 +43,11 @@ def contents_link(heading: Heading, file: str) -> str:
 
 
 def ncx_document(toc: list[Entry], title: str, identifier: str) -> str:
-    lines = []
+    lines: list[str] = []
     depth = 0
     for order, (level, heading, file) in enumerate(toc, start=1):
         level = min(level, depth + 1)
-        for _ in range(depth - level + 1):
-            lines.append("</navPoint>")
+        lines.extend("</navPoint>" for _ in range(depth - level + 1))
         lines.append(
             f'<navPoint id="nav-{order}" playOrder="{order}">'
             f"<navLabel><text>{escape(heading.text)}</text></navLabel>"

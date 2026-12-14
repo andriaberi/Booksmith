@@ -80,8 +80,9 @@ def section_page(section: Section, metadata: Metadata, pictures: dict[int, str])
     epigraph: list[str] = []
     for paragraph in section.paragraphs:
         if paragraph.epigraph:
-            kind = ' class="attribution"' if paragraph.attribution else ""
-            epigraph.append(f"<p{kind}>{paragraph_html(paragraph.text, section.notes, linked)}</p>")
+            attribution = ' class="attribution"' if paragraph.attribution else ""
+            text = paragraph_html(paragraph.text, section.notes, linked)
+            epigraph.append(f"<p{attribution}>{text}</p>")
             continue
         if epigraph:
             parts.append(f'<div class="epigraph">{"".join(epigraph)}</div>')

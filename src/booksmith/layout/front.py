@@ -103,10 +103,9 @@ def drop_back_matter(sections: list[Section]) -> list[Section]:
     if not lines:
         return sections
     left = statistics.median(line.x0 for line in lines)
+    most = min(MAX_BACK_MATTER, len(paragraphs) - 1)
     count = 0
-    while count < min(MAX_BACK_MATTER, len(paragraphs) - 1) and is_colophon_line(
-        paragraphs[-1 - count], left
-    ):
+    while count < most and is_colophon_line(paragraphs[-1 - count], left):
         count += 1
     if count:
         sections[-1].paragraphs = paragraphs[:-count]

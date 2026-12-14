@@ -70,9 +70,9 @@ def spread(page: Page) -> float:
 
 def text_column(pages: list[Page]) -> Layout:
     full = measured(pages)
-    usual_gap = (
-        max(USUAL_GAP, statistics.median(spread(page) for page in full)) if full else USUAL_GAP
-    )
+    usual_gap = USUAL_GAP
+    if full:
+        usual_gap = max(USUAL_GAP, statistics.median(spread(page) for page in full))
     layouts = [measure(page, usual_gap) for page in full] or [
         measure(page) for page in pages if page.lines
     ]
@@ -115,7 +115,7 @@ def indents(pages: list[Page]) -> bool:
         indented += sum(
             INDENT < (line.x0 - layout.left) / layout.line_height < SET_APART for line in page.lines
         )
-    return indented >= MIN_INDENTED * lines if lines else False
+    return lines > 0 and indented >= MIN_INDENTED * lines
 
 
 def spacing(pages: list[Page]) -> tuple[float | None, bool]:

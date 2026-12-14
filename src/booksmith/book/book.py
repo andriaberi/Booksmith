@@ -77,8 +77,7 @@ class Book:
     ) -> "Book":
         blocks: list[HeadingBlock | TextBlock | PictureBlock] = []
         for section in sections:
-            if section.heading:
-                heading = section.heading
+            if heading := section.heading:
                 blocks.append(
                     HeadingBlock(
                         id=f"b{len(blocks) + 1}",
@@ -271,14 +270,15 @@ def known(cls: type, data: dict[str, Any]) -> dict[str, Any]:
 
 
 def read_block(data: dict[str, Any]) -> HeadingBlock | TextBlock | PictureBlock:
-    if data.get("type") == "heading":
+    kind = data.get("type")
+    if kind == "heading":
         return HeadingBlock(**known(HeadingBlock, data))
-    if data.get("type") == "text":
+    if kind == "text":
         return TextBlock(**known(TextBlock, data))
-    if data.get("type") == "picture":
+    if kind == "picture":
         values = known(PictureBlock, data)
         return PictureBlock(**{**values, "data": base64.b64decode(values["data"])})
-    raise BookError(f"unknown block type {data.get('type')!r}")
+    raise BookError(f"unknown block type {kind!r}")
 
 
 def block_problems(block: HeadingBlock | TextBlock | PictureBlock, ids: set[str]) -> list[str]:

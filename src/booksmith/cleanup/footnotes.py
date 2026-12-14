@@ -19,10 +19,14 @@ def marked_footnotes(notes: list[Line], text: list[Line]) -> list[Footnote]:
             found.append(Footnote(opening.group(1), line.text[opening.end() :]))
         elif found:
             found[-1].text = f"{found[-1].text} {line.text}"
-    marks = {mark for line in text for mark in RAISED_MARK.findall(line.text)}
-    raise_plain_marks([note.mark for note in found if note.mark not in marks], text)
-    marks = {mark for line in text for mark in RAISED_MARK.findall(line.text)}
-    return [note for note in found if note.mark in marks]
+    raised = raised_marks(text)
+    raise_plain_marks([note.mark for note in found if note.mark not in raised], text)
+    raised = raised_marks(text)
+    return [note for note in found if note.mark in raised]
+
+
+def raised_marks(text: list[Line]) -> set[str]:
+    return {mark for line in text for mark in RAISED_MARK.findall(line.text)}
 
 
 def raise_plain_marks(marks: list[str], text: list[Line]) -> None:

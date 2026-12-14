@@ -192,13 +192,13 @@ def package_document(
         else ""
     )
     cover_spine = '<itemref idref="cover"/>\n' if has_cover else ""
-    notes_item = (
-        f'\n<item id="notes" href="{NOTES_FILE}" media-type="{XHTML}"/>' if has_notes else ""
-    )
-    notes_spine = '\n<itemref idref="notes"/>' if has_notes else ""
+    back_items = back_spine = ""
+    if has_notes:
+        back_items += f'\n<item id="notes" href="{NOTES_FILE}" media-type="{XHTML}"/>'
+        back_spine += '\n<itemref idref="notes"/>'
     if has_colophon:
-        notes_item += f'\n<item id="colophon" href="{COLOPHON_FILE}" media-type="{XHTML}"/>'
-        notes_spine += '\n<itemref idref="colophon"/>'
+        back_items += f'\n<item id="colophon" href="{COLOPHON_FILE}" media-type="{XHTML}"/>'
+        back_spine += '\n<itemref idref="colophon"/>'
 
     return f"""\
 <?xml version="1.0" encoding="utf-8"?>
@@ -216,12 +216,12 @@ xml:lang="{escape(metadata.language)}">
 <item id="css" href="style.css" media-type="text/css"/>
 {cover_items}<item id="title" href="title.xhtml" media-type="{XHTML}"/>
 {fonts}
-{items}{notes_item}{images}
+{items}{back_items}{images}
 </manifest>
 <spine toc="ncx">
 {cover_spine}<itemref idref="title"/>
 <itemref idref="nav"/>
-{spine}{notes_spine}
+{spine}{back_spine}
 </spine>
 </package>
 """
