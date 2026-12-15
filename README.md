@@ -1,13 +1,17 @@
 # Booksmith
 
-Converts PDF books into reflowable EPUBs.
+A Python library that converts Georgian PDF books into reflowable EPUBs.
 
-A PDF is laid out for a printed page, so it reads badly on a phone or an e-reader. Booksmith
-takes the text of a PDF book and rebuilds it as an EPUB that reflows to any screen, with
-chapters, a table of contents and linked notes.
+Georgian books in PDF could not be turned into e-books worth reading. General converters
+lose the Georgian letters, both in Word PDFs set in Sylfaen and in text typed in the old
+ProgTV font, and they don't rebuild the book's structure.
 
-It is made for Georgian books and handles English too. It has converted 20+ books, each checked
-by proofreading it in full, and is covered by 480+ tests in CI.
+Booksmith is made for these books. It recovers the Georgian text and rebuilds the book as
+an EPUB that reflows to any screen, broken into volumes, parts and chapters, with a table
+of contents and linked notes. It handles English books too.
+
+It has converted 20+ books, each checked by proofreading it in full, and is covered by
+300+ tests in CI.
 
 ## Features
 
@@ -181,13 +185,14 @@ make install
 ```
 
 This creates a virtual environment in `.venv` with Booksmith installed from the folder,
-so changes take effect at once. To try a book:
+so changes take effect at once. To try a book, run `.venv/bin/python` and convert it:
 
-```sh
-.venv/bin/python scripts/try_book.py book.pdf
+```python
+from booksmith import Options, convert
+
+result = convert(Options(pdf="book.pdf"), "book.epub", progress=print)
+print(result.headings, result.paragraphs, result.notes, result.pictures, result.cover)
 ```
-
-This writes `book.epub` next to the PDF and says what it found.
 
 | Command | Description |
 |---|---|
@@ -214,4 +219,4 @@ that uses Booksmith, including a website built on it, must show its users this c
 Under the AGPL, anyone who shares a program built on Booksmith, or runs one as a service
 for others, must also offer its source under the same license. PyMuPDF, which Booksmith
 reads PDFs with, is AGPL too. The embedded Noto fonts are under the SIL Open Font
-License (`src/booksmith/epub/fonts/OFL.txt`).
+License (`src/booksmith/output/epub/fonts/OFL.txt`).

@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "booksmith"
-# From the latest release's git tag, "v1.2.0": see the release job in CI.
+# From the latest release's git tag, such as "v3.1.0": see the release job in CI.
 dynamic = ["version"]
-description = "A fast, clean Python tool for converting PDF books into well-structured, reflowable EPUBs"
+description = "A Python library that converts Georgian PDF books into reflowable EPUBs."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE", "NOTICE"]

@@ -23,5 +23,5 @@ Appropriate Legal Notices, an "About" page or a footer:
 Embedded fonts
 --------------
 
-The Noto fonts in src/booksmith/epub/fonts are under the SIL Open Font License,
-version 1.1 (src/booksmith/epub/fonts/OFL.txt).
+The Noto fonts in src/booksmith/output/epub/fonts are under the SIL Open Font
+License, version 1.1 (src/booksmith/output/epub/fonts/OFL.txt).
