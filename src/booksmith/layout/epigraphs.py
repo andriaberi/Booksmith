@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 from booksmith.labels import numeral_value
 from booksmith.layout.measure import SET_APART, Layout
 from booksmith.layout.paragraphs import paragraph_of

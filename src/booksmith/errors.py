@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 class ConvertError(Exception):
     """The book can't be converted: a bad PDF, page range or cover, or nowhere to write."""
 

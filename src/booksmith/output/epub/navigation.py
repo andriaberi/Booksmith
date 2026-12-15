@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 from html import escape
 
 from booksmith.languages import epub_heading

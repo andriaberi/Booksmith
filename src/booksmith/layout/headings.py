@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 from booksmith.labels import is_section_name, label_level, split_label
 from booksmith.layout.measure import SET_APART, TITLE_LINES, Layout, is_short
 from booksmith.page import Line

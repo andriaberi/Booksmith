@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 import statistics
 from dataclasses import dataclass, replace
 from itertools import pairwise

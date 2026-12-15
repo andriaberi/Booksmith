@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 from typing import Any
 
 # PyMuPDF's stand-in for a letter with no Unicode.

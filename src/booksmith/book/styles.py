@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 import re
 from difflib import SequenceMatcher
 from itertools import groupby

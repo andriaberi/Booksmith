@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 def parse_pages(spec: str | None, page_count: int) -> list[int]:
     """Parse "1-3,7,10-12" (1-based) into sorted 0-based indices."""
     if spec is None:

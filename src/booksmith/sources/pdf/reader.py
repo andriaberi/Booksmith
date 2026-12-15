@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 import re
 from collections import Counter
 from itertools import groupby

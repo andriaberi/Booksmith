@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from itertools import pairwise

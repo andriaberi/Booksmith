@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
 from .front import drop_front_matter, printed_contents, title_page_spelling
 from .models import Heading, Note, Paragraph, Section
 from .notes import extract_notes, link_footnotes
