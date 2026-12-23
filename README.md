@@ -13,6 +13,19 @@ of contents and linked notes. It handles English books too.
 It has converted 20+ books, each checked by proofreading it in full, and is covered by
 300+ tests in CI.
 
+<table>
+  <tr>
+    <th>The PDF</th>
+    <th>Booksmith's EPUB</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/pdf-page.png" alt="The first page of Ilia Chavchavadze's Otaraant Kvrivi as printed in the PDF" height="520"></td>
+    <td><img src="docs/images/epub-chapter.png" alt="The same chapter in Booksmith's EPUB at phone width, with its numbered heading and reflowed paragraphs" height="520"></td>
+  </tr>
+</table>
+
+<sub>Ilia Chavchavadze, <i>ოთარაანთ ქვრივი</i> (Otaraant Kvrivi), chapter I.</sub>
+
 ## Features
 
 - Removes page numbers, running headers and website credits
