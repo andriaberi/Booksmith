@@ -16,11 +16,13 @@ It has converted 20+ books, each checked by proofreading it in full, and is cove
 <table>
   <tr>
     <th>The PDF</th>
+    <th>Calibre's EPUB</th>
     <th>Booksmith's EPUB</th>
   </tr>
   <tr>
-    <td><img src="docs/images/pdf-page.png" alt="The first page of Ilia Chavchavadze's Otaraant Kvrivi as printed in the PDF" height="520"></td>
-    <td><img src="docs/images/epub-chapter.png" alt="The same chapter in Booksmith's EPUB at phone width, with its numbered heading and reflowed paragraphs" height="520"></td>
+    <td><img src="docs/images/pdf-page.png" alt="The first page of Ilia Chavchavadze's Otaraant Kvrivi as printed in the PDF" height="460"></td>
+    <td><img src="docs/images/calibre-chapter.png" alt="The same chapter in Calibre's EPUB at phone width: the title is plain text and blank lines sit between the paragraphs" height="460"></td>
+    <td><img src="docs/images/epub-chapter.png" alt="The same chapter in Booksmith's EPUB at phone width, with its numbered heading and reflowed paragraphs" height="460"></td>
   </tr>
 </table>
 
